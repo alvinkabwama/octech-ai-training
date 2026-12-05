@@ -159,8 +159,10 @@ def reply_stream(session_id, text):
 # PowerShell: .venv\Scripts\python -m uvicorn api:app --app-dir exercises\week-2-chatbot\starter --reload
 ```
 
-Open <http://127.0.0.1:8000/docs> to try it in the browser, or use curl (on Windows
-PowerShell, type `curl.exe`, not `curl`):
+Open <http://127.0.0.1:8000/docs> to try it in the browser. To call it from a second
+terminal, use the commands for your system.
+
+**macOS / Linux (curl):**
 
 ```bash
 curl -s -X POST http://127.0.0.1:8000/chat -H "Content-Type: application/json" \
@@ -171,6 +173,22 @@ curl -s -N -X POST http://127.0.0.1:8000/chat/stream -H "Content-Type: applicati
   -d '{"session_id": "3f2a...", "message": "What is my name?"}'
 # Your name is Amina.          <- arrives piece by piece (-N turns off curl's buffering)
 ```
+
+**Windows PowerShell:**
+
+```powershell
+$r = Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/chat -ContentType "application/json" -Body '{"message": "Hi, I am Amina."}'
+$r | ConvertTo-Json
+
+# The streamed call. Use curl.exe (not curl) so you see the pieces arrive; -i shows the headers.
+$body = @{ session_id = $r.session_id; message = "What is my name?" } | ConvertTo-Json -Compress
+$body | curl.exe -s -N -i -X POST http://127.0.0.1:8000/chat/stream -H "Content-Type: application/json" --data-binary "@-"
+```
+
+If a command gives you trouble, you may call both endpoints from the `/docs` page (Swagger)
+and copy the responses from there. Swagger shows the streamed reply all at once.
+In Swagger, replace the example `session_id` (`"string"`) with your own id, or delete it to
+start a new session. If you leave it as it is, you get a 404.
 
 ### How the tests fake streaming
 
@@ -206,7 +224,7 @@ make live WEEK=2       # PowerShell: .venv\Scripts\python scripts\run_week.py li
 
 `make live WEEK=2` runs a 3-turn conversation (3 requests). Turn 3 asks the bot your name,
 which it only knows if your memory works. Then start the API and call both endpoints with
-curl. Use only made-up names and numbers.
+the commands above. Use only made-up names and numbers.
 
 ## Show your work (checkpoint)
 
@@ -215,8 +233,10 @@ Copy this list into your PR description and tick each item:
 - [ ] PR base is `trainee/<my-name>`, compare is `trainee/<my-name>-week-2`
 - [ ] `make check WEEK=2` passes (paste the last line)
 - [ ] `make ci` is clean
-- [ ] `make live WEEK=2` transcript pasted in the PR (all 3 turns; turn 3 shows the bot remembered)
-- [ ] curl output pasted for `POST /chat` and `POST /chat/stream`
+- [ ] **Paste** the whole 3-turn `make live WEEK=2` transcript (turn 3 shows the bot remembered).
+      PowerShell: `.venv\Scripts\python scripts\run_week.py live 2`
+- [ ] **Paste** the output of your API calls: the `POST /chat` response and the
+      `POST /chat/stream` reply (from curl, PowerShell or Swagger)
 - [ ] In one sentence: why does the chatbot resend the history every turn?
 - [ ] In one sentence: what breaks if you never trim the history?
 - [ ] In one sentence: why stream the reply instead of waiting for all of it?
