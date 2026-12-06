@@ -43,7 +43,7 @@ The install is large (it includes PyTorch), and the first run of a notebook down
 models from Hugging Face. Do both on a good connection.
 
 Prefer JupyterLab to VS Code? It is installed too: `.venv\Scripts\python -m jupyter lab
-exercises\rag-lab` (macOS or Linux: `.venv/bin/python -m jupyter lab exercises/rag-lab`).
+exercises\rag-lab` (macOS or Linux: `.venv/bin/python -m jupyterlab exercises/rag-lab`).
 
 Notebooks 03, 06 and 08, and the OpenRouter embedders in 04, use an OpenRouter key from the
 repository's `.env` (`OPENROUTER_API_KEY`). Without one they still run and skip the model cells.
