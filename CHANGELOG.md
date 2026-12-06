@@ -11,7 +11,7 @@ All notable changes to this repository. The format follows
 - The RAG lab for weeks 3 and 4 (`exercises/rag-lab/`): eight notebooks, the `rag_lab` helper
   package, a fictional knowledge base with 150 test questions, pinned requirements and tests, and
   a guide (`docs/rag-lab-guide.md`). See `docs/decisions/0001-rag-lab-in-the-training-repo.md`.
-  Notebook 04 compares only free OpenRouter embedders listed on 5 December 2026.
+  Notebook 04 compares only free OpenRouter embedders listed on 5 December 2026. The lab's install hints use `%pip` inside a notebook.
 - Three longer invented mini-EDRMS documents in `mini_edrms/samples/long/`. See
   `docs/decisions/0002-long-sample-documents.md`.
 

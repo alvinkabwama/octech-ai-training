@@ -60,7 +60,8 @@ class SentenceTransformerEmbedder:
             from sentence_transformers import SentenceTransformer
         except ImportError as error:
             raise ImportError(
-                "sentence-transformers is not installed. Run: pip install -r requirements-rag.txt"
+                "sentence-transformers is not installed. "
+                "In a cell, run: %pip install -r ../requirements-rag.txt"
             ) from error
         self.name = model_id
         self._query_prefix = query_prefix
