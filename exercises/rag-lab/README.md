@@ -1,5 +1,9 @@
 # RAG lab (weeks 3-4)
 
+> **Python 3.11.5 or newer; check with `python --version`.** The lab runs in the repository's
+> `.venv`, so also check that one (see [Setup](#setup)). Notebook 01 checks it for you.
+> Tested on Windows only; **macOS and Linux installs are untested**.
+
 Eight notebooks that teach RAG by letting you see it: vectors, chunks, a vector store, retrieval, and then four ways to improve it.
 
 | Week | Notebook | You learn |
@@ -47,6 +51,14 @@ exercises\rag-lab` (macOS or Linux: `.venv/bin/python -m jupyterlab exercises/ra
 
 Notebooks 03, 06 and 08, and the OpenRouter embedders in 04, use an OpenRouter key from the
 repository's `.env` (`OPENROUTER_API_KEY`). Without one they still run and skip the model cells.
+
+## How long it takes
+
+On a laptop CPU, notebooks 02, 04 and 05 take about 4 to 5 minutes each, and a slower laptop takes
+longer. Cells that take more than a minute say so just above them.
+
+Reranking is the slowest step, so notebooks 07 and 08 score a **fixed, seeded sample of 50** of the
+150 questions by default. Set `RERANK_QUESTIONS = 150` in the notebook to run them all.
 
 ## Check the lab code
 

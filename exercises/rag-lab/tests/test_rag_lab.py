@@ -4,6 +4,8 @@ The lab has its own packages (``exercises/rag-lab/requirements-rag.txt``). Witho
 tests are skipped, so ``make ci`` still works on a machine that has not installed the lab yet.
 """
 
+import json
+import sys
 from pathlib import Path
 
 import pytest
@@ -271,3 +273,50 @@ def test_openrouter_embeddings_already_paid_for_are_kept_when_a_later_request_fa
 
     saved = next(tmp_path.glob("emb_*.json")).read_text()
     assert embedder._key("first text") in saved
+
+
+def test_sample_indices_is_repeatable_sorted_and_without_duplicates():
+    from rag_lab.evaluate import sample_indices
+
+    first = sample_indices(150, 50)
+
+    assert first == sample_indices(150, 50)
+    assert first == sorted(set(first))
+    assert len(first) == 50
+    assert 0 <= first[0] and first[-1] < 150
+
+
+@pytest.mark.parametrize("size", [150, 500])
+def test_sample_indices_returns_every_question_when_size_reaches_the_total(size):
+    from rag_lab.evaluate import sample_indices
+
+    assert sample_indices(150, size) == list(range(150))
+
+
+def test_sample_indices_rejects_an_empty_sample():
+    from rag_lab.evaluate import sample_indices
+
+    with pytest.raises(ValueError):
+        sample_indices(150, 0)
+
+
+def _first_code_cell_of_notebook_01() -> str:
+    path = Path(__file__).resolve().parents[1] / "notebooks" / "01_vectors_and_embeddings.ipynb"
+    cells = json.loads(path.read_text(encoding="utf-8"))["cells"]
+    return "".join(next(c for c in cells if c["cell_type"] == "code")["source"])
+
+
+@pytest.mark.parametrize("version", [(3, 10, 14), (3, 11, 4)])
+def test_notebook_01_stops_with_a_clear_message_on_an_old_python(monkeypatch, version):
+    monkeypatch.setattr(sys, "version_info", version)
+
+    with pytest.raises(RuntimeError, match="3.11.5 or newer"):
+        exec(_first_code_cell_of_notebook_01(), {})
+
+
+def test_notebook_01_prints_the_python_version_when_new_enough(monkeypatch, capsys):
+    monkeypatch.setattr(sys, "version_info", (3, 11, 5))
+
+    exec(_first_code_cell_of_notebook_01(), {})
+
+    assert capsys.readouterr().out.startswith("Python ")

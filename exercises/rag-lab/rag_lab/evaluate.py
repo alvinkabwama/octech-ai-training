@@ -81,6 +81,22 @@ def evaluate_vectors(
     return pd.DataFrame(rows)
 
 
+def sample_indices(total: int, size: int, seed: int = 7) -> list[int]:
+    """A repeatable choice of ``size`` question numbers out of ``total``, in order.
+
+    Reranking is slow, so notebooks 07 and 08 score a sample. A ``size`` of ``total`` or more
+    gives every question.
+    """
+    if size < 1:
+        raise ValueError(f"size must be at least 1, not {size}")
+    if size >= total:
+        return list(range(total))
+    import numpy as np
+
+    chosen = np.random.default_rng(seed).choice(total, size=size, replace=False)
+    return sorted(int(i) for i in chosen)
+
+
 def summarise(results: pd.DataFrame) -> pd.Series:
     """The headline numbers for one run."""
     return results[["mrr", "ndcg", "coverage", "hit"]].mean().round(3)
@@ -125,6 +141,7 @@ __all__ = [
     "evaluate_retrieval",
     "evaluate_vectors",
     "judge_answer",
+    "sample_indices",
     "score_retrieval",
     "summarise",
 ]
