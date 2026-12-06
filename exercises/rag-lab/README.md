@@ -42,7 +42,7 @@ Environments**, then `.venv`. Run the cells from the top.
 The install is large (it includes PyTorch), and the first run of a notebook downloads small
 models from Hugging Face. Do both on a good connection.
 
-Prefer JupyterLab to VS Code? It is installed too: `.venv\Scripts\python -m jupyter lab
+Prefer JupyterLab to VS Code? It is installed too: `.venv\Scripts\python -m jupyterlab
 exercises\rag-lab` (macOS or Linux: `.venv/bin/python -m jupyterlab exercises/rag-lab`).
 
 Notebooks 03, 06 and 08, and the OpenRouter embedders in 04, use an OpenRouter key from the
