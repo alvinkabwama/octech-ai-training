@@ -1,0 +1,23 @@
+# RAG lab (weeks 3-4). Install into the repository's own .venv, from the repository root:
+#   Windows:      .venv\Scripts\python -m pip install -r exercises\rag-lab\requirements-rag.txt
+#   macOS/Linux:  .venv/bin/python -m pip install -r exercises/rag-lab/requirements-rag.txt
+# Needs Python 3.11.5 or newer: on older Pythons some packages it pulls in have known
+# vulnerabilities with no fix. Every direct package is pinned; see docs/decisions/0001.
+
+sentence-transformers==6.3.0
+qdrant-client==1.20.0
+bm25s==0.3.17
+PyStemmer==3.1.0
+plotly==7.2.0
+nbformat==5.11.1
+jupyterlab==4.6.7
+openai==3.65.0
+python-dotenv==1.2.4
+faiss-cpu==1.16.1
+
+# The newest numpy needs Python 3.12.
+numpy==2.4.6; python_version < "3.12"
+numpy==2.5.5; python_version >= "3.12"
+scikit-learn==1.9.1
+pandas==3.1.2
+ipykernel==7.4.0

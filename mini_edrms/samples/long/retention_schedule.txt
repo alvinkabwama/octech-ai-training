@@ -1,0 +1,114 @@
+# Records Retention Schedule
+
+Fictional sample document for training. The Example Records Office, its staff and its rules are invented. The periods below are not legal advice.
+
+Ref: EX/SCH/2026/002
+Version: 2.1
+Approved: 19 January 2026
+Owner: The Head of Records
+
+## 1. How to read this schedule
+
+Each series of records has a code, a retention period, the event that starts the period and what happens at the end. The period starts at the trigger event, not at the date on the paper. A file of 2019 that was closed in 2024, with a trigger of closure, is counted from 2024.
+
+At the end of a period the action is one of three. Destroy means the record is shredded or securely deleted after approval. Review means the Head of Records and the department decide whether to destroy it or keep it longer. Permanent means the record is transferred to the office archive and kept for good.
+
+A legal hold overrides every period in this schedule.
+
+## 2. Correspondence
+
+COR-01, routine correspondence such as acknowledgements, address changes and enquiries about opening hours. Keep for 2 years after the end of the calendar year of receipt. Destroy.
+
+COR-02, correspondence that led to a decision or a commitment by the office. Keep for 7 years after the matter is closed. Review.
+
+COR-03, correspondence of the Director on policy matters. Keep for 10 years after the matter is closed. Permanent if it shaped policy, otherwise destroy.
+
+COR-04, circulars received from other bodies, kept for information only. Keep for 1 year after receipt. Destroy.
+
+## 3. Human resources
+
+HR-01, the main personnel file of a member of staff, including appointment, grade changes and training. Keep until the person would reach 75 years of age, or for 10 years after they leave, whichever is longer. Destroy.
+
+HR-02, leave applications and leave balances. Keep for 3 years after the end of the leave year. Destroy.
+
+HR-03, applications from candidates who were not appointed. Keep for 12 months after the post is filled. Destroy.
+
+HR-04, disciplinary records. Keep for 5 years after the case is closed. A warning that has expired is removed from the main personnel file but kept in the series until the period ends. Destroy.
+
+HR-05, medical certificates and fitness reports. Keep for 6 years after the person leaves. Confidential at all times. Destroy.
+
+## 4. Finance
+
+FIN-01, receipts, invoices and payment vouchers. Keep for 7 years after the end of the financial year. Destroy.
+
+FIN-02, annual financial statements and audit reports. Permanent.
+
+FIN-03, budget working papers and drafts. Keep for 2 years after the budget is approved. Destroy.
+
+FIN-04, payroll registers. Keep for 10 years after the end of the financial year. Review.
+
+The financial year of the Example Records Office runs from 1 July to 30 June.
+
+## 5. Legal
+
+LEG-01, contracts and tenancy agreements. Keep for 12 years after the contract ends. Review.
+
+LEG-02, court case files. Keep for 15 years after the final judgement or settlement. Review.
+
+LEG-03, routine legal advice given to departments. Keep for 7 years after it is given. Review.
+
+LEG-04, title documents for land and buildings held by the office. Permanent for as long as the office holds the property, then transferred to the new owner.
+
+## 6. Procurement
+
+PRC-01, requisitions and quotations for purchases below UGX 5,000,000. Keep for 3 years after delivery. Destroy.
+
+PRC-02, tender files for purchases of UGX 5,000,000 and above, including bids that lost. Keep for 7 years after the contract ends. Destroy.
+
+PRC-03, the register of suppliers. Keep the current register, and each replaced version for 5 years. Destroy.
+
+PRC-04, delivery notes and goods received notes. Keep for 7 years after the end of the financial year, as they support payments in series FIN-01. Destroy.
+
+## 7. Registry and system records
+
+REG-01, the incoming and outgoing registers. Keep for 20 years after the last entry. Review.
+
+REG-02, file movement records, showing who borrowed a file. Keep for 3 years after the file is returned. Destroy.
+
+REG-03, disposal certificates. Permanent.
+
+REG-04, audit logs of the records system. Keep for 10 years after the entry is written. Destroy.
+
+REG-05, nightly backups. Keep daily backups for 35 days and month end backups for 13 months. Backups are not a way of keeping records longer than the schedule allows.
+
+## 8. Health, safety and premises
+
+HSE-01, accident and incident reports. Keep for 10 years after the incident, or until an injured person who was under 18 would reach 25 years of age, whichever is longer. Review.
+
+HSE-02, fire drill and equipment inspection records. Keep for 5 years after the drill or inspection. Destroy.
+
+HSE-03, visitor books and gate registers. Keep for 2 years after the last entry. Destroy.
+
+PRM-01, building plans and as built drawings. Keep for as long as the office occupies the building, then hand to the owner.
+
+PRM-02, maintenance requests and work orders. Keep for 3 years after the work is completed. Destroy.
+
+## 9. Worked examples
+
+A leave application for leave taken in March 2026 belongs to series HR-02. If the leave year ends on 31 December 2026, the file is kept until 31 December 2029 and then destroyed.
+
+A payment receipt dated 7 April 2026 belongs to FIN-01. The financial year in which it falls ends on 30 June 2026, so it is kept until 30 June 2033.
+
+A tenancy agreement signed in June 2026 for five years belongs to LEG-01. The contract ends in June 2031, so the file comes up for review in June 2043.
+
+A letter telling the office that a trader has changed address, with nothing decided because of it, belongs to COR-01. Received in March 2026, it is destroyed after 31 December 2028.
+
+## 10. Disposal procedure
+
+Each January and July the registry prepares a list of records whose period has ended. The department's records liaison has 20 working days to object in writing. The Head of Records then approves the list. Two people witness destruction of confidential and restricted records. A disposal certificate (series REG-03) records what was destroyed, how, when and by whom.
+
+Records may not be destroyed if they are under a legal hold, if an audit query about them is open or if a request to see them has not yet been answered.
+
+## 11. Changes to this schedule
+
+A department that needs a new series or a different period writes to the Head of Records with the reason. A longer period needs a business or legal reason, not only caution. Changes are approved by the Head of Records and take effect from the date of the new version.

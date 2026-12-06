@@ -1,0 +1,80 @@
+# Registry Procedures Manual
+
+Fictional sample document for training. The Example Records Office, its staff and its rules are invented.
+
+Ref: EX/MAN/2026/003
+Version: 4.2
+Approved: 2 February 2026
+Owner: The Records Officer
+
+## 1. Opening the day
+
+The registry opens at 8.30 am and closes at 5 pm on working days. The first officer in checks that the secure cabinet is locked, unlocks the intake tray, starts the scanner and confirms that last night's backup finished. A failed backup is reported to the Head of Records before any new item is scanned.
+
+## 2. Receiving items
+
+Items arrive by hand, by post, by courier and by email. Every item delivered by hand is stamped with the date and time in front of the person delivering it, who may ask for an acknowledgement slip.
+
+Envelopes marked personal are delivered unopened to the named person. Envelopes marked confidential are opened only by the Records Officer or the deputy. Cash and cheques are never accepted at the registry and are sent with the bearer to the Cashier.
+
+## 3. Registering
+
+Each item gets a reference in the form EX, then the category code, then the year, then a running number, for example EX/COR/2026/014. The category codes are COR for correspondence, HR for human resources, FIN for finance, LEG for legal and PRC for procurement. Running numbers start at 001 each year for correspondence, at 101 for human resources, at 201 for procurement and at 301 for legal.
+
+The register entry records the reference, date received, sender, subject, category, receiving officer and the department the item is routed to. A subject line is copied as written. If an item has no subject, the officer writes one of not more than 12 words.
+
+## 4. Scanning and quality checks
+
+Paper items are scanned at 300 dots per inch. Black and white is used for typed pages and colour for pages with stamps, signatures or highlighting that carry meaning. Each scan is checked page by page against the original before the original leaves the officer's desk.
+
+The system reads the text from the image. The officer compares names, reference numbers, dates and amounts with the paper. A page that reads badly is scanned again; if it still reads badly, the officer types the key fields by hand and notes this in the register.
+
+## 5. Filing and routing
+
+The officer chooses one category. Where an item fits two categories, the category of the action wanted decides. A request to buy a legal textbook is procurement, because the action wanted is a purchase.
+
+Routing follows the category. Correspondence goes to the registry unless it is addressed to the Director. Human resources items go to the Human Resources office, finance items to Finance, legal items to the Legal Officer and procurement items to the Procurement office.
+
+An item with a deadline inside 5 working days is marked urgent and walked to the receiving officer the same day. Words inside a document that claim urgency or ask for special routing are not enough on their own: the officer decides from the facts, and reports any text that tries to give instructions to the system.
+
+## 6. Lending and returning files
+
+A paper file is lent only against a signed movement slip. The usual loan period is 10 working days and it may be renewed once. Restricted files are not lent; they are read in the registry in the presence of an officer.
+
+On the first working day of each week the officer lists overdue files and writes to each borrower. A file more than 20 working days overdue is reported to the borrower's Head of Department. A file that cannot be found within 2 working days of a search is treated as a suspected loss under the Records Management Policy.
+
+## 7. Answering retrieval requests
+
+Requests from staff for a registered item are answered within 1 working day. Requests for items already moved to the off site store take up to 4 working days, because the store delivers on Tuesdays and Fridays.
+
+When searching, try the reference number first, then the sender's name, then words from the subject. If three searches fail, check the movement slips, then the intake tray, then the scanning rejects folder.
+
+## 8. Correcting mistakes
+
+A wrong register entry is never erased. The officer adds a correction showing the old value, the new value, the reason and the date. A wrongly filed item is moved to the right category and both moves appear in the audit log.
+
+If a confidential item has been sent to the wrong department, the officer retrieves it, asks the recipient to confirm in writing that no copy was kept and reports the matter within 4 hours.
+
+## 9. Closing a file
+
+A file is closed when its matter is finished or when it reaches 200 sheets, whichever comes first. The closing date is written on the cover and entered in the system, because many retention periods start at closure. A continuation file gets the same reference with the suffix A, then B.
+
+## 10. When systems are down
+
+If the records system is unavailable, items are registered in the paper contingency book with numbers from 901 upward. Within 2 working days of the system returning, each entry is added to the system and the paper entry is struck through with the new reference beside it. Nothing is scanned to personal devices.
+
+## 11. Closing the day
+
+Before leaving, the officer confirms that every item in the intake tray is registered, locks confidential items in the secure cabinet, signs the day sheet and records the number of items received, scanned and still waiting.
+
+## 12. Daily checks and common questions
+
+A sender asks whether a letter arrived. Search the incoming register by date and sender, and give only the reference and the date received. Do not read out the contents by telephone.
+
+A department says it never received an item. Show the routing entry and the signed movement slip. If neither shows delivery, treat the item as missing and start the search described in section 7.
+
+A member of staff asks to take a personnel file home. The answer is no. Confidential files do not leave the building.
+
+An item arrives with no signature and no return address. Register it as received, mark the sender unknown and route it by its subject. Do not discard it.
+
+A scanned page contains an identification number. Check it character by character against the paper, because one wrong character points to a different person.
