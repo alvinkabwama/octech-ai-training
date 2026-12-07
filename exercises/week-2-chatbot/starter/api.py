@@ -42,7 +42,7 @@ class ChatResponse(BaseModel):
 def chat(request: ChatRequest) -> ChatResponse:
     """Answer one message."""
 
-    session_id = request.session_id or chatbot.new_session()
+    session_id = request.session_id if request.session_id is not None else chatbot.new_session()
 
     try:
         answer = chatbot.reply(session_id, request.message)
@@ -58,7 +58,7 @@ def chat(request: ChatRequest) -> ChatResponse:
 def chat_stream(request: ChatRequest) -> StreamingResponse:
     """Answer one message as a stream of plain text."""
 
-    session_id = request.session_id or chatbot.new_session()
+    session_id = request.session_id if request.session_id is not None else chatbot.new_session()
 
     try:
         pieces = chatbot.reply_stream(session_id, request.message)
