@@ -75,6 +75,10 @@ due dates are in [TRAINEES.md](TRAINEES.md#schedule)). Their
 tests are left out of `make test` / `make ci` on purpose, because they fail until a
 trainee finishes the starter code.
 
+The RAG lab for weeks 3 and 4 is in [`exercises/rag-lab/`](exercises/rag-lab/README.md). It
+has its own extra packages, installed into the same `.venv`; its tests are skipped until you
+install them.
+
 Interactive API docs: <http://127.0.0.1:8000/docs> once the server is running.
 Data (SQLite database and uploaded files) goes in `./data/`, or in
 `MINI_EDRMS_DATA_DIR` if you set it. Delete the folder to start fresh.
@@ -125,7 +129,8 @@ extension) or a JetBrains IDE.
 
 Samples live in `mini_edrms/samples/`: 20 documents (4 per category) plus
 `poisoned_letter_01`, which hides a prompt-injection instruction for week 7.
-`labels.csv` holds the expected `category` and `department` for each one.
+`labels.csv` holds the expected `category` and `department` for each one. Three longer invented
+documents for the RAG weeks are in `mini_edrms/samples/long/` (text only, not labelled).
 
 ## What you'll make agentic
 
@@ -152,12 +157,14 @@ as `reason`, so the audit log always shows what the agent did and why.
 TRAINEES.md           how trainees work: branches, weekly routine, PRs, rules
 exercises/common/     shared OpenRouter helper (llm.py) and the fake model used in tests
 exercises/week-<N>-*/ LESSON.md, starter/ (your code) and tests/ for each week
+exercises/rag-lab/    RAG notebooks for weeks 3 and 4, with their helper package and data
 mini_edrms/app/       service functions + FastAPI app
 mini_edrms/samples/   synthetic documents, labels.csv, build_samples.py
 mini_edrms/tests/     tests
 scripts/run_week.py   runs a week's tests (check) or live script (live)
 scripts/demo.py       end-to-end demo against a running server
 docs/reference/       OpenRouter getting-started guide
+docs/decisions/       why things are the way they are (ADRs)
 docs/slides/          session decks (PDF), e.g. the kick-off
 docs/superpowers/     programme design spec and build plans
 .github/              pull request template
