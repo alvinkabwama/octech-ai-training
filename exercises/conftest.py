@@ -61,7 +61,10 @@ def fake_llm(monkeypatch: pytest.MonkeyPatch) -> FakeClient:
 
 
 def _no_real_embeddings() -> None:
-    raise RuntimeError("Tests must not load the real embedding model. Use fake_embeddings.")
+    raise RuntimeError(
+        "Tests must not load the real embedding model. Use the fake_embeddings fixture, and in "
+        "rag.py call embeddings.embed(...) through the module (not an imported embed name)."
+    )
 
 
 @pytest.fixture(autouse=True)

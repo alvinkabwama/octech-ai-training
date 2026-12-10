@@ -131,8 +131,8 @@ Then check, measure and run it.
 - `evaluate.py` calls no model. It scores your five warm-up questions and the eight shipped
   ones in `golden_long.md` (questions on the long documents). A question is a **HIT** when every
   one of its keywords appears in the chunks `retrieve()` returns; **MRR** says how high up they
-  were (1.0 = first). This is the rule notebooks 05 to 08 use, so your numbers compare with
-  theirs. Expect most questions to hit, not all: a MISS is something to explain, not a failure.
+  were (1.0 = first). It is the same rule as notebooks 05 to 08, but don't expect the same
+  numbers: here chunks below `MIN_SCORE` are dropped first, and the chunks and documents differ. Expect most questions to hit, not all: a MISS is something to explain, not a failure.
 - `live 3` asks three questions and uses at most 2 of your free requests. The third should be
   answered "I don't know" without a model call.
 

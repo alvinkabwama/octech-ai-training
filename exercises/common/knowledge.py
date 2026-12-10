@@ -13,7 +13,6 @@ they are missing, the first three words of the answer are used, as in the lab.
 
 from __future__ import annotations
 
-import re
 from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
@@ -23,6 +22,7 @@ SAMPLES_DIR = ROOT / "mini_edrms" / "samples"
 LONG_DIR = SAMPLES_DIR / "long"
 # The poisoned letter is kept for week 7 (prompt injection).
 EXCLUDED_PREFIX = "poisoned"
+BOM = chr(0xFEFF)  # Windows editors may start a file with this invisible mark
 
 
 @dataclass(frozen=True)
@@ -53,18 +53,28 @@ def load_corpus(folders: Sequence[Path] = (SAMPLES_DIR, LONG_DIR)) -> dict[str, 
 
 
 def _first_words(text: str, count: int) -> tuple[str, ...]:
-    return tuple(re.findall(r"[\w.,'-]+", text)[:count])
+    """The first ``count`` words of ``text``, without the punctuation around them (as the lab)."""
+    words = [word.strip(".,;:!?()'" + '"') for word in text.split()]
+    return tuple(word for word in words if word)[:count]
+
+
+def _file_name(source: str | None) -> str:
+    name = (source or "").strip().strip("`").replace("\\", "/").rsplit("/", 1)[-1]
+    return name or "golden"
 
 
 def parse_golden(text: str) -> list[GoldenQuestion]:
     """Read golden questions written as blocks of ``question:``, ``answer:``, ``source:``
     and ``keywords:`` lines.
 
+    A missing ``source:`` becomes ``"golden"``, as in the lab; a folder in front of the file
+    name (``long/retention_schedule.txt``, as the notebooks write it) is dropped.
+
     Raises:
-        ValueError: If no block has a ``question:`` line, or a question has no source.
+        ValueError: If no block has a ``question:`` line.
     """
     questions: list[GoldenQuestion] = []
-    for block in text.lstrip("﻿").replace("\r\n", "\n").split("\n\n"):
+    for block in text.lstrip(BOM).replace("\r\n", "\n").split("\n\n"):
         fields: dict[str, str] = {}
         for line in block.splitlines():
             if ":" in line:
@@ -72,14 +82,12 @@ def parse_golden(text: str) -> list[GoldenQuestion]:
                 fields[key.strip().lower().lstrip("-* ")] = value.strip()
         if "question" not in fields:
             continue  # a heading or a note, not a question
-        if not fields.get("source"):
-            raise ValueError(f"No 'source:' line for the question {fields['question']!r}")
         answer = fields.get("answer", "")
         keywords = tuple(
             k.strip() for k in fields.get("keywords", "").split(",") if k.strip()
         ) or _first_words(answer, 3)
         questions.append(
-            GoldenQuestion(fields["question"], answer, fields["source"].strip("`"), keywords)
+            GoldenQuestion(fields["question"], answer, _file_name(fields.get("source")), keywords)
         )
     if not questions:
         raise ValueError(

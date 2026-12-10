@@ -57,7 +57,7 @@ def test_parse_golden_reads_blocks_and_fills_missing_keywords():
 
 
 def test_parse_golden_copes_with_windows_line_endings_and_a_byte_order_mark():
-    text = "﻿" + BLOCKS.replace("\n", "\r\n")
+    text = knowledge.BOM + BLOCKS.replace("\n", "\r\n")
     assert knowledge.parse_golden(text) == knowledge.parse_golden(BLOCKS)
 
 
@@ -68,9 +68,23 @@ def test_a_table_is_not_read():
         )
 
 
-def test_a_question_without_a_source_is_named():
-    with pytest.raises(ValueError, match="Why"):
-        knowledge.parse_golden("question: Why?\nanswer: because")
+@pytest.mark.parametrize(
+    ("answer", "expected"),
+    [("14 days.", ("14", "days")), ("(Joan Samplewell), HR", ("Joan", "Samplewell", "HR"))],
+)
+def test_missing_keywords_are_the_first_answer_words_without_punctuation(answer, expected):
+    [item] = knowledge.parse_golden(f"question: Q?\nanswer: {answer}\nsource: hr_01.txt")
+    assert item.keywords == expected
+
+
+def test_a_question_without_a_source_is_kept_like_the_lab_does():
+    [item] = knowledge.parse_golden("question: Why?\nanswer: because")
+    assert item.source == "golden"
+
+
+def test_a_source_with_a_folder_is_reduced_to_the_file_name():
+    [item] = knowledge.parse_golden("question: Q?\nsource: long/retention_schedule.txt")
+    assert item.source == "retention_schedule.txt"
 
 
 def test_shipped_long_document_questions_point_at_real_files():
@@ -83,10 +97,27 @@ def test_shipped_long_document_questions_point_at_real_files():
             assert keyword.lower() in corpus[item.source].lower(), (item.question, keyword)
 
 
-def test_the_lab_reads_the_same_questions():
+LAB_CASES = (
+    BLOCKS
+    + """
+question: How many days did Joan ask for?
+answer: 14 days.
+
+question: Who sent it?
+answer: (Joan Samplewell), HR
+source: long/hr_01.txt
+"""
+)
+
+
+@pytest.mark.parametrize("name", ["golden_long.md", None])
+def test_the_lab_reads_the_same_questions(tmp_path, name):
     corpus = pytest.importorskip("rag_lab.corpus")
-    ours = knowledge.load_golden(WEEK_3 / "golden_long.md")
-    theirs = corpus.load_golden(WEEK_3 / "golden_long.md")
-    assert [(q.question, list(q.keywords), q.source) for q in ours] == [
-        (t.question, t.keywords, t.category) for t in theirs
+    path = WEEK_3 / name if name else tmp_path / "golden_questions.md"
+    if name is None:
+        path.write_text(LAB_CASES, encoding="utf-8")
+    ours = knowledge.load_golden(path)
+    theirs = corpus.load_golden(path)
+    assert [(q.question, list(q.keywords)) for q in ours] == [
+        (t.question, t.keywords) for t in theirs
     ]
