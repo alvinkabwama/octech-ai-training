@@ -5,6 +5,8 @@ Fixtures:
                   ``fake_llm.queue("reply", ...)``; queue streamed replies for
                   ``llm.chat_stream`` with ``fake_llm.queue_stream(["Hel", "lo"])``;
                   inspect ``fake_llm.calls``.
+    fake_embeddings  A FakeEmbedder behind ``embeddings.embed``, so no model is
+                  downloaded. Inspect ``fake_embeddings.calls``.
     load_starter  ``load_starter("prompts")`` imports ``<week>/starter/prompts.py``
                   (or the folder in EXERCISE_STARTER_DIR, used to check solutions).
 """
@@ -23,8 +25,8 @@ from typing import Any
 import openai
 import pytest
 
-from exercises.common import llm
-from exercises.common.testing import FakeClient
+from exercises.common import embeddings, llm
+from exercises.common.testing import FakeClient, FakeEmbedder
 
 STARTER_ENV = "EXERCISE_STARTER_DIR"
 
@@ -56,6 +58,26 @@ def fake_llm(monkeypatch: pytest.MonkeyPatch) -> FakeClient:
     monkeypatch.setattr(llm.time, "sleep", lambda _seconds: None)
     monkeypatch.delenv("OPENROUTER_MODEL", raising=False)
     return client
+
+
+def _no_real_embeddings() -> None:
+    raise RuntimeError(
+        "Tests must not load the real embedding model. Use the fake_embeddings fixture, and in "
+        "rag.py call embeddings.embed(...) through the module (not an imported embed name)."
+    )
+
+
+@pytest.fixture(autouse=True)
+def _block_real_embedding_model(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(embeddings, "get_model", _no_real_embeddings)
+
+
+@pytest.fixture
+def fake_embeddings(monkeypatch: pytest.MonkeyPatch) -> FakeEmbedder:
+    """Replace the local embedding model with a word-counting fake."""
+    fake = FakeEmbedder()
+    monkeypatch.setattr(embeddings, "embed", fake)
+    return fake
 
 
 @pytest.fixture
