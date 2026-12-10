@@ -7,6 +7,12 @@ All notable changes to this repository. The format follows
 
 ### Added
 
+- Week 3 (RAG) exercise in `exercises/week-3-rag/`: lesson, starter, tests that never call a
+  model or load the embedding model, eight shipped golden questions on the long documents and a
+  retrieval score script. See `docs/decisions/0004-week-3-embeddings-and-corpus.md`.
+- Shared helpers `exercises/common/embeddings.py` (sentence-transformers, loaded on first use)
+  and `exercises/common/knowledge.py` (the week 3 documents and the golden questions parser),
+  with a fake embedder for tests.
 - A pre-read on embeddings, chunking and cosine similarity (`docs/pre-read-embeddings.md`).
 - The RAG lab for weeks 3 and 4 (`exercises/rag-lab/`): eight notebooks, the `rag_lab` helper
   package, a fictional knowledge base with 150 test questions, pinned requirements and tests, and
@@ -20,6 +26,10 @@ All notable changes to this repository. The format follows
 
 ### Changed
 
+- `TRAINEES.md`: the calendar for weeks 3 to 9 (week 3 released Mon 14 Dec 2026, due Wed 23 Dec;
+  demo day Fri 19 Feb 2027).
+- RAG lab guide: how to check the Python version, which assignment follows which notebook, and
+  what to do when a model cell fails on the first run.
 - The main test run now includes the RAG lab tests (skipped without the lab packages), and
   Jupyter's `.ipynb_checkpoints/` folders are ignored by git.
 - Week 2 lesson: Windows PowerShell commands beside every curl command, Swagger accepted for

@@ -90,8 +90,17 @@ trainee/simon-abaho
 | 0 | Git, your branch, first model call | Fri 13 Nov 2026 | Wed 25 Nov 2026 (late) | on review |
 | 1 | Calling a model | Fri 13 Nov 2026 | Wed 25 Nov 2026 (late) | on review |
 | 2 | Chatbot: memory, streaming, API | Fri 20 Nov 2026 | Thu 26 Nov 2026 | Fri 27 Nov 2026 |
+| 3 | RAG, part 1: answer from our documents | Mon 14 Dec 2026 | Wed 23 Dec 2026 | on review |
+| 4 | RAG, part 2: make it better, and measure | Wed 23 Dec 2026 | Thu 14 Jan 2027 | Fri 15 Jan 2027 |
+| 5 | AI inside mini-EDRMS | Fri 15 Jan 2027 | Thu 21 Jan 2027 | Fri 22 Jan 2027 |
+| 6 | Tool calling | Fri 22 Jan 2027 | Thu 28 Jan 2027 | Fri 29 Jan 2027 |
+| 7 | Agents | Fri 29 Jan 2027 | Thu 4 Feb 2027 | Fri 5 Feb 2027 |
+| 8 | Evaluation and safety | Fri 5 Feb 2027 | Thu 11 Feb 2027 | Fri 12 Feb 2027 |
+| 9 | Demo day | | | Fri 19 Feb 2027 |
 
-Later weeks are added here when they're released. Each lesson is in
+Weeks 3 and 4 start with the RAG lab notebooks (`exercises/rag-lab/`, guide in
+`docs/rag-lab-guide.md`); there are no due dates between 24 December and 3 January. Weeks 5
+to 9 are planned: their lessons are added when they're released. Each lesson is in
 `exercises/week-<N>-<topic>/LESSON.md`.
 
 ## Rules

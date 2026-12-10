@@ -66,6 +66,7 @@ Without Tesseract, an uploaded image whose filename matches a bundled sample (e.
 | `make test` | Main tests: mini-EDRMS + shared helper (never calls a model) | `.venv\Scripts\python -m pytest` |
 | `make check WEEK=<N>` | One week's exercise tests. They fail until the exercise is done; no model calls | `.venv\Scripts\python scripts\run_week.py check <N>` |
 | `make live WEEK=<N>` | Run that week's `starter/live.py` against real OpenRouter (needs `OPENROUTER_API_KEY` in `.env`) | `.venv\Scripts\python scripts\run_week.py live <N>` |
+| (once, from week 3) | Install the RAG packages: `.venv/bin/python -m pip install -r exercises/rag-lab/requirements-rag.txt` | `.venv\Scripts\python -m pip install -r exercises\rag-lab\requirements-rag.txt` |
 | `make fix` | Format and auto-fix lint issues (ruff) | `.venv\Scripts\python -m ruff format . ; .venv\Scripts\python -m ruff check --fix .` |
 | `make ci` | Lint, format check and main tests | `.venv\Scripts\python -m ruff check . ; .venv\Scripts\python -m ruff format --check . ; .venv\Scripts\python -m pytest` |
 | `make samples` | Regenerate the synthetic sample documents | `.venv\Scripts\python mini_edrms\samples\build_samples.py` |

@@ -35,7 +35,7 @@ The **Octech chatbot platform** you will work on later does the same seven steps
 
 ## Before you start
 
-You need Python 3.11.5 or newer (3.12 recommended). Use the training repository's own environment and open the notebooks in VS Code (with the Jupyter extension). In Windows PowerShell, from the repository root:
+You need Python 3.11.5 or newer (3.12 recommended); check with `.venv\Scripts\python --version` (macOS or Linux: `.venv/bin/python --version`). Use the training repository's own environment and open the notebooks in VS Code (with the Jupyter extension). In Windows PowerShell, from the repository root:
 
 ```powershell
 .venv\Scripts\python -m pip install -r exercises\rag-lab\requirements-rag.txt
@@ -92,5 +92,23 @@ Each notebook ends with a **Show your work** list. Copy it into your pull reques
 
 ### 08 Evaluate your RAG (week 4, about 50 minutes)
 **You learn:** to change one thing at a time against a fixed test; to use a model as a judge, and its limits; to write up what worked and what did not.
-**Hand in:** both scoreboards and your "What moved the numbers" note.
+**Hand in:** both scoreboards and your "What moved the numbers" note. Notebooks 05 and 08 also score your own questions from `exercises/week-3-rag/golden_questions.md`.
 **In real systems:** the question set is rerun after changes, and the scores are kept.
+
+## Which assignment follows which notebook
+
+| Do this | Then do this assignment | What it applies |
+|---|---|---|
+| The warm-up (no code) | `exercises/week-3-rag/golden_questions.md`: five questions of your own | reading mini-EDRMS, writing a test set |
+| Notebooks 01, 02, 03, 04 | `exercises/week-3-rag/` (`rag.py`, `evaluate.py`, `live 3`, a short note) | chunk, embed, retrieve, answer with sources, "I don't know" |
+| Notebooks 05, 06, 07 | `exercises/week-4-better-rag/` (released 23 December): two techniques, measured | chunking, query tricks, hybrid search, reranking |
+| Notebook 08 | the week 4 note ("What moved the numbers") and a short ADR | evaluation |
+
+## If a model cell fails
+
+The cells that call a model (notebooks 03, 06 and 08) and the OpenRouter embedders in notebook 04
+have not yet been run by a trainee, so a first-run failure is expected. Paste the output of those
+cells in your pull request. If one fails, paste the full error text (from `Traceback` to the last
+line) and say which notebook and cell. Don't retry it more than twice: the free limits are 20
+requests a minute and 50 a day. The notebooks were tested in JupyterLab; if you use VS Code, say so
+in your pull request.
