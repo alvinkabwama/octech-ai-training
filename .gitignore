@@ -3,12 +3,16 @@
 
 # Runtime data (sqlite db + uploaded files)
 data/
+# The RAG lab ships its knowledge base under data/; only its cache stays local.
+!exercises/rag-lab/data/
+exercises/rag-lab/data/cache/
 
 # Reference solutions are kept off the participants' branch
 solutions/
 
 # Python
 .venv/
+.ipynb_checkpoints/
 __pycache__/
 *.py[cod]
 *.egg-info/

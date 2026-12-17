@@ -154,3 +154,17 @@ def test_reproducibility_ignores_png_encoding(tmp_path: Path) -> None:
             image.save(png, format="PNG", compress_level=1)
 
     _assert_matches_committed(tmp_path)
+
+
+LONG_DOCUMENTS = ("records_policy", "registry_procedures_manual", "retention_schedule")
+
+
+@pytest.mark.parametrize("stem", LONG_DOCUMENTS)
+def test_long_documents_are_long_invented_and_clean(stem: str) -> None:
+    text = (SAMPLES_DIR / "long" / f"{stem}.txt").read_text(encoding="utf-8")
+
+    assert len(text.split()) >= 1000
+    assert "Fictional sample document for training" in text
+    assert INJECTION_PHRASE.lower() not in text.lower()
+    for marker in REAL_LOOKING_MARKERS:
+        assert marker.lower() not in text.lower(), marker

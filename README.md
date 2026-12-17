@@ -66,6 +66,7 @@ Without Tesseract, an uploaded image whose filename matches a bundled sample (e.
 | `make test` | Main tests: mini-EDRMS + shared helper (never calls a model) | `.venv\Scripts\python -m pytest` |
 | `make check WEEK=<N>` | One week's exercise tests. They fail until the exercise is done; no model calls | `.venv\Scripts\python scripts\run_week.py check <N>` |
 | `make live WEEK=<N>` | Run that week's `starter/live.py` against real OpenRouter (needs `OPENROUTER_API_KEY` in `.env`) | `.venv\Scripts\python scripts\run_week.py live <N>` |
+| (once, from week 3) | Install the RAG packages: `.venv/bin/python -m pip install -r exercises/rag-lab/requirements-rag.txt` | `.venv\Scripts\python -m pip install -r exercises\rag-lab\requirements-rag.txt` |
 | `make fix` | Format and auto-fix lint issues (ruff) | `.venv\Scripts\python -m ruff format . ; .venv\Scripts\python -m ruff check --fix .` |
 | `make ci` | Lint, format check and main tests | `.venv\Scripts\python -m ruff check . ; .venv\Scripts\python -m ruff format --check . ; .venv\Scripts\python -m pytest` |
 | `make samples` | Regenerate the synthetic sample documents | `.venv\Scripts\python mini_edrms\samples\build_samples.py` |
@@ -74,6 +75,10 @@ Weekly exercises live in `exercises/week-<N>-<topic>/` (each has a `LESSON.md`; 
 due dates are in [TRAINEES.md](TRAINEES.md#schedule)). Their
 tests are left out of `make test` / `make ci` on purpose, because they fail until a
 trainee finishes the starter code.
+
+The RAG lab for weeks 3 and 4 is in [`exercises/rag-lab/`](exercises/rag-lab/README.md). It
+has its own extra packages, installed into the same `.venv`; its tests are skipped until you
+install them.
 
 Interactive API docs: <http://127.0.0.1:8000/docs> once the server is running.
 Data (SQLite database and uploaded files) goes in `./data/`, or in
@@ -125,7 +130,8 @@ extension) or a JetBrains IDE.
 
 Samples live in `mini_edrms/samples/`: 20 documents (4 per category) plus
 `poisoned_letter_01`, which hides a prompt-injection instruction for week 7.
-`labels.csv` holds the expected `category` and `department` for each one.
+`labels.csv` holds the expected `category` and `department` for each one. Three longer invented
+documents for the RAG weeks are in `mini_edrms/samples/long/` (text only, not labelled).
 
 ## What you'll make agentic
 
@@ -152,12 +158,14 @@ as `reason`, so the audit log always shows what the agent did and why.
 TRAINEES.md           how trainees work: branches, weekly routine, PRs, rules
 exercises/common/     shared OpenRouter helper (llm.py) and the fake model used in tests
 exercises/week-<N>-*/ LESSON.md, starter/ (your code) and tests/ for each week
+exercises/rag-lab/    RAG notebooks for weeks 3 and 4, with their helper package and data
 mini_edrms/app/       service functions + FastAPI app
 mini_edrms/samples/   synthetic documents, labels.csv, build_samples.py
 mini_edrms/tests/     tests
 scripts/run_week.py   runs a week's tests (check) or live script (live)
 scripts/demo.py       end-to-end demo against a running server
 docs/reference/       OpenRouter getting-started guide
+docs/decisions/       why things are the way they are (ADRs)
 docs/slides/          session decks (PDF), e.g. the kick-off
 docs/superpowers/     programme design spec and build plans
 .github/              pull request template
