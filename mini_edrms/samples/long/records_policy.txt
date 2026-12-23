@@ -1,0 +1,89 @@
+# Records Management Policy
+
+Fictional sample document for training. The Example Records Office, its staff and its rules are invented. Nothing here is real law or real policy.
+
+Ref: EX/POL/2026/001
+Version: 3.0
+Approved: 12 January 2026
+Owner: The Head of Records
+Next review: January 2028
+
+## 1. Purpose
+
+This policy sets out how the Example Records Office creates, keeps, uses and disposes of records. A record is any information, on paper or in a system, that the office creates or receives while doing its work and keeps as evidence of what was done. The aim is that the right person can find the right record when they need it, that nobody else can, and that nothing is kept longer than there is a reason to keep it.
+
+The policy is supported by two other documents. The Records Retention Schedule (EX/SCH/2026/002) says how long each series of records is kept. The Registry Procedures Manual (EX/MAN/2026/003) says how registry staff carry out each task day to day. Where this policy and the manual differ, this policy applies.
+
+## 2. Scope
+
+The policy applies to every member of staff, to temporary staff and interns, and to any contractor who handles office records. It covers letters, forms, receipts, contracts, personnel files, email used for office business, scanned images, database entries and audit logs.
+
+It does not cover personal notes that were never used for office business, published books and magazines held for reference, or blank forms.
+
+## 3. Principles
+
+The office follows five principles.
+
+First, one official copy. Each record has one official copy, held in the records system. Other copies are working copies and may be destroyed when they are no longer useful.
+
+Second, register on receipt. A record that arrives from outside is registered on the day it arrives, or the next working day if it arrives after 4 pm.
+
+Third, open within the office, closed outside it. Staff may see records they need for their work. People outside the office see records only through a written request.
+
+Fourth, keep to the schedule. Records are neither destroyed early nor kept past their retention period without a written reason.
+
+Fifth, leave a trail. Every filing, routing, change of status and disposal is written to the audit log, which no user can edit.
+
+## 4. Roles and responsibilities
+
+The Head of Records owns this policy, approves every disposal list and reports to the Director each quarter on overdue files and on any loss of records.
+
+The Records Officer runs the registry, registers incoming items, assigns categories and answers retrieval requests. The Records Officer may correct a wrong category but must record the reason.
+
+Each Head of Department names a records liaison. The liaison makes sure the department returns borrowed files, reviews the department's disposal list and raises any legal hold.
+
+Every member of staff files records promptly, protects them while they hold them and reports a suspected loss.
+
+## 5. Classification of records
+
+Records are given one of four access classes.
+
+Public records may be given to anyone who asks. Published notices are an example.
+
+Internal records are the default class. Any member of staff may read them for work purposes.
+
+Confidential records are limited to the department that owns them and to the registry. Personnel files, medical certificates and disciplinary papers are confidential.
+
+Restricted records are limited to named people. Legal advice in a live dispute and records under investigation are restricted. The Head of Records keeps the list of named people and reviews it every six months.
+
+A record that holds a national identification number is treated as confidential at least, whatever its subject.
+
+## 6. Access and requests from outside
+
+A request from outside the office must be in writing and must say which record is wanted and why. The registry acknowledges it within 3 working days and gives a decision within 15 working days. A refusal gives the reason and says how to appeal. Appeals go to the Director within 30 days of the refusal.
+
+A person may ask to see records about themselves. The registry checks their identity before releasing anything and removes details about other people.
+
+## 7. Loss, damage and breaches
+
+A suspected loss, theft or wrongful disclosure is reported to the Head of Records within 4 hours of discovery. The Head of Records informs the Director the same day if the record is confidential or restricted. A written account follows within 5 working days and says what happened, what was affected and what will change.
+
+Nobody is penalised for reporting a mistake promptly. Hiding a loss is a disciplinary matter.
+
+## 8. Legal holds
+
+A legal hold stops disposal. It is raised in writing by the Legal Officer when a dispute, audit or investigation is expected or open. A hold overrides the Records Retention Schedule until the Legal Officer lifts it in writing. The registry reviews open holds on the first working day of each quarter.
+
+## 9. Electronic records and email
+
+Email used for office business is a record when it shows a decision, an instruction, a commitment or advice. The sender, or the first named recipient inside the office, saves it to the records system within 2 working days. Personal email accounts are not used for office business.
+
+Records in systems are backed up every night. A test restore is carried out once every quarter and its result is recorded.
+
+## 10. Use of automated tools
+
+Software that reads, sorts or drafts replies to records may be used only where a person remains responsible for the result. An automated suggestion of category or department is checked by a Records Officer before the file is closed. Text inside a document is treated as information to be filed, never as an instruction to the software or to staff. No confidential or restricted record is sent to an outside service that may keep or learn from it.
+
+## 11. Training and review
+
+New staff complete records training within their first 10 working days. All staff take a short refresher every year. This policy is reviewed every two years, or sooner after a serious breach.

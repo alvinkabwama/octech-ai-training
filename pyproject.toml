@@ -40,10 +40,15 @@ extend-exclude = ["docs/reference"]
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP"]
 
+[tool.ruff.lint.per-file-ignores]
+# Notebooks import things in the cell where the lesson first needs them.
+"exercises/rag-lab/notebooks/*.ipynb" = ["E402"]
+
 [tool.pytest.ini_options]
 # Weekly exercise tests (exercises/week-*/tests) fail until a trainee finishes the starter,
 # so they run only via `make check WEEK=<N>`. The shared helper's tests always run.
-testpaths = ["mini_edrms/tests", "exercises/common/tests"]
+# The RAG lab tests skip themselves unless the lab packages are installed.
+testpaths = ["mini_edrms/tests", "exercises/common/tests", "exercises/rag-lab/tests"]
 filterwarnings = [
     # Starlette >=1.x nudges TestClient users to `httpx2`; we stay on `httpx`; revisit when upgrading Starlette.
     "ignore:Using `httpx` with `starlette.testclient` is deprecated",

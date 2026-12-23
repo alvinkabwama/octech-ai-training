@@ -1,0 +1,9 @@
+This lab adapts material from two MIT-licensed projects:
+
+- advanced-rag by Guy Ernest (notebook structure, contextual retrieval,
+  reverse HyDE, hybrid search and reranking exercises). See LICENSE-advanced-rag-GuyErnest.
+- llm_engineering by Ed Donner (the Insurellm knowledge base, 150 test questions,
+  evaluation approach). See data/insurellm/LICENSE-llm_engineering-EdDonner.
+
+Octech changes: free-tier OpenRouter and local Hugging Face models only, PowerShell-first
+instructions, call budgets and disk caching, and exercises applied to mini-EDRMS.

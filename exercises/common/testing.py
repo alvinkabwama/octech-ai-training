@@ -12,6 +12,7 @@ followed by one chunk with no choices (OpenRouter's final usage chunk). Inside a
 
 from __future__ import annotations
 
+import re
 from collections.abc import Iterable, Iterator
 from types import SimpleNamespace
 from typing import Any
@@ -126,3 +127,28 @@ class FakeClient:
             raise AssertionError("The model was never called")
         messages: list[dict[str, str]] = self.calls[-1]["messages"]
         return messages
+
+
+class FakeEmbedder:
+    """Stands in for the local embedding model: one slot per distinct word.
+
+    Texts that share words get similar vectors, which is enough to test retrieval without
+    downloading anything. Every batch is recorded in ``calls``.
+    """
+
+    SIZE = 1024
+
+    def __init__(self) -> None:
+        self.calls: list[list[str]] = []
+        self._slots: dict[str, int] = {}
+
+    def __call__(self, texts: Iterable[str]) -> list[list[float]]:
+        batch = list(texts)
+        self.calls.append(batch)
+        return [self._vector(text) for text in batch]
+
+    def _vector(self, text: str) -> list[float]:
+        vector = [0.0] * self.SIZE
+        for word in re.findall(r"[a-z0-9]+", text.lower()):
+            vector[self._slots.setdefault(word, len(self._slots))] += 1.0
+        return vector
